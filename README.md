@@ -67,7 +67,7 @@ The [JavaScript engine](engine.mjs) implements the forward pass and reverse-mode
 
 For query position $i$ and any unmasked key position $j$ in the selected head, the default calculation uses three steps.
 
-1. **Score** $s_{ij} = (q_i^\top k_j)/(\sqrt{8}\,T) + \Delta_{ij}$
+1. **Score** $s_{ij} = \frac{q_i^\top k_j}{T \cdot \sqrt{8}} + \Delta_{ij}$
 2. **Attention weight** $a_{ij} = \frac{\exp(s_{ij})}{\sum_{m=1}^{i}\exp(s_{im})}$
 3. **Head output** $z_i = \sum_{j=1}^{i} a_{ij} v_j$
 
