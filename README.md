@@ -65,15 +65,11 @@ The [JavaScript engine](engine.mjs) implements the forward pass and reverse-mode
 <details>
 <summary><strong>Trace the edited cell in the engine</strong></summary>
 
-With the default mask and scaling, each head computes a score, a row weight and a weighted sum.
+For query position $i$ and any unmasked key position $j$ in the selected head, the default calculation uses three steps.
 
-```math
-\begin{aligned}
-s_{ij} &= \frac{q_i^\top k_j}{\sqrt{8}\,T} + \Delta_{ij} \\
-a_{ij} &= \frac{\exp(s_{ij})}{\sum_{m \leq i}\exp(s_{im})} \\
-z_i &= \sum_{j \leq i} a_{ij} v_j
-\end{aligned}
-```
+1. **Score** $s_{ij} = (q_i^\top k_j)/(\sqrt{8}\,T) + \Delta_{ij}$
+2. **Attention weight** $a_{ij} = \frac{\exp(s_{ij})}{\sum_{m=1}^{i}\exp(s_{im})}$
+3. **Head output** $z_i = \sum_{j=1}^{i} a_{ij} v_j$
 
 The demo uses attention temperature $T=1$ by default. The experiment changes only $\Delta_{8,4}$ in layer 1, head 1. The engine uses zero-based indices, so the preset passes `{ layer: 0, head: 0, row: 7, col: 3, delta: 12 }` as `shift`. Selecting a different cell, layer or head clears that adjustment.
 
